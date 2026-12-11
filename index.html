@@ -14,11 +14,24 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:2;font-size:16px;overflow-x:hidden}
 img{display:block;width:100%;height:auto}
 
-/* 冒頭 */
-.top{max-width:1200px;margin:0 auto;padding:20px 16px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
-.top .name{letter-spacing:.2em;color:var(--text)}
-.hero{max-width:1200px;margin:16px auto 0;padding:0 16px}
-.hero img{border-radius:4px}
+/* ファーストビュー: 画面いっぱいの枠に6層を重ねる */
+.fv{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#cfd3d2}
+.layer{position:absolute;inset:0;will-change:transform}
+/* 全層を同じ枠・同じ切り抜きにして、層どうしの位置がずれないようにする */
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;user-select:none;-webkit-user-drag:none}
+/* 見出し: 崖と森の間に挟む。森と枝の後ろに少し隠れる */
+.fvt{position:absolute;left:1.5vw;right:0;top:15.5%;text-align:center;will-change:transform;pointer-events:none}
+.fvt .sub{display:block;font-size:clamp(12px,1.25vw,17px);letter-spacing:.5em;padding-left:.5em;color:#3a4447;margin-bottom:.4em}
+.fvt .yoji{display:block;margin:0;font-size:clamp(56px,16.5vw,34vh);font-weight:600;line-height:1.1;letter-spacing:.24em;padding-left:.24em;color:#232a2c;text-shadow:0 0 28px rgba(244,240,230,.55)}
+.fv .fade{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+.fv .hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:12px;letter-spacing:.4em;color:#232a2c;opacity:.75;pointer-events:none}
+/* スマホ縦: 絵の左寄り（庵と旅人が入る範囲）を見せ、見出しは縦書きにする */
+@media (max-aspect-ratio: 4/5){
+  .layer img{object-position:40% 50%}
+  .fvt{top:9.5%;left:7%;right:auto;text-align:left;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px}
+  .fvt .yoji{writing-mode:vertical-rl;font-size:clamp(56px,23.5vw,10.5vh);letter-spacing:.1em;padding:0;line-height:1}
+  .fvt .sub{writing-mode:vertical-rl;font-size:12px;letter-spacing:.4em;padding:0;margin:3.2em 0 0}
+}
 .lead{max-width:760px;margin:0 auto;padding:44px 16px 52px}
 h1{margin:0 0 22px;font-size:clamp(26px,6vw,40px);font-weight:600;line-height:1.6;letter-spacing:.04em}
 .lead p{margin:0 0 14px}
@@ -35,7 +48,7 @@ h2{font-size:clamp(21px,4.6vw,27px);font-weight:600;line-height:1.6;margin:0 0 2
 
 /* 敬天愛人 */
 .keiten{text-align:center;padding:72px 16px 64px;border-top:1px solid var(--line)}
-.keiten .yoji{font-size:clamp(44px,13vw,96px);font-weight:600;letter-spacing:.28em;margin:10px 0 0;padding-left:.28em;line-height:1.3}
+.keiten .yoji{font-size:clamp(30px,6vw,44px);font-weight:600;letter-spacing:.28em;margin:10px 0 0;padding-left:.28em;line-height:1.3}
 .keiten .yomi{font-size:13px;letter-spacing:.5em;color:var(--muted);margin:0 0 34px;padding-left:.5em}
 .keiten blockquote{max-width:620px;margin:0 auto 10px;padding:0;font-size:clamp(16px,3.6vw,19px);line-height:2.2}
 .keiten .src{font-size:13px;color:var(--earth);margin:0 0 26px}
@@ -133,8 +146,18 @@ h2{font-size:clamp(21px,4.6vw,27px);font-weight:600;line-height:1.6;margin:0 0 2
 <body>
 
 <header>
-<div class="top"><span class="name">敬天の宿<span style="margin-left:1.2em;letter-spacing:.3em;color:var(--muted)">敬天愛人</span></span><span>鹿児島県 沖永良部島</span></div>
-<div class="hero"><img src="images/hero.jpg" width="1600" height="900" alt="夕方、島の高台に低く伸びる平屋の宿。手前に芝と石垣、奥に海の水平線"></div>
+<div class="fv" id="fv">
+  <!-- 奥から手前へ: 空 → 海 → 崖 → 見出し → 森と庵 → 旅人 → 枝。data-speed が大きいほど奥（ゆっくり動く） -->
+  <div class="layer" data-speed="0.55"><img src="images/layers/web/01-sky-matched.jpg" alt="" width="1920" height="1080"></div>
+  <div class="layer" data-speed="0.45"><img src="images/layers/web/02-sea.webp" alt="" width="1920" height="1080"></div>
+  <div class="layer" data-speed="0.32"><img src="images/layers/web/03-cliff.webp" alt="" width="1920" height="1080"></div>
+  <p class="fvt" data-speed="0.22"><span class="sub">沖永良部島　敬天の宿</span><span class="yoji">敬天愛人</span></p>
+  <div class="layer" data-speed="0.08"><img src="images/layers/web/04-forest.webp" alt="海を見下ろす高台の森に建つ小さな庵と、そこへ続く小道" width="1920" height="1080"></div>
+  <div class="layer" data-speed="0.05" data-drift="-0.02"><img src="images/layers/web/05-traveler.webp" alt="" width="1920" height="1080"></div>
+  <div class="layer" data-speed="-0.12"><img src="images/layers/web/06-branches.webp" alt="" width="1920" height="1080"></div>
+  <div class="fade"></div>
+  <div class="hint">scroll</div>
+</div>
 <div class="lead">
 <h1>七日間、<br>誰の役にも立たなくていい。</h1>
 <p>沖永良部島の高台にある、男性の経営者と役員のための宿です。一度に泊まるのは八人まで。携帯電話をお預かりし、一週間かけて「内観」という方法で、ご自分のこれまでを静かにふり返っていただきます。</p>
@@ -265,6 +288,7 @@ h2{font-size:clamp(21px,4.6vw,27px);font-weight:600;line-height:1.6;margin:0 0 2
 <span class="no">六　敷地と建物</span>
 <h2>高台の、いちばん静かな場所に</h2>
 <p>建物は平屋にして、高台の地形に沿って低く伸ばします。客室棟と食堂・湯殿の棟を中庭でつなぎ、滞在者どうしがすれ違わない動線にしています。台風に備え、屋根は低く、壁は島の石と漆喰で厚く作ります。</p>
+<figure class="ph"><img src="images/hero.jpg" width="1600" height="900" loading="lazy" alt="夕方、島の高台に低く伸びる平屋の宿。手前に芝と石垣、奥に海の水平線"><figcaption>高台に低く伸びる平屋（イメージ）</figcaption></figure>
 <svg viewBox="0 0 640 360" role="img" aria-label="敷地の配置図">
 <rect class="w" x="0" y="0" width="640" height="56"/>
 <text class="s" x="16" y="32">東シナ海</text>
@@ -350,5 +374,31 @@ h2{font-size:clamp(21px,4.6vw,27px);font-weight:600;line-height:1.6;margin:0 0 2
 <p class="foot">敬天の宿（仮称）　鹿児島県大島郡 沖永良部島<br>運営　（運営会社名・準備中）</p>
 </section>
 
+<script>
+// パララックス: スクロール量に層ごとの係数を掛けて縦にずらす。
+// 係数が大きい層ほどページの動きについてこない（＝奥にあってゆっくり動いて見える）。
+(function () {
+  var fv = document.getElementById('fv');
+  var items = Array.prototype.map.call(fv.querySelectorAll('[data-speed]'), function (el) {
+    return { el: el, speed: parseFloat(el.dataset.speed), drift: parseFloat(el.dataset.drift || '0') };
+  });
+  // 動きを減らす設定の人には動かさない
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = Math.min(Math.max(window.scrollY, 0), fv.offsetHeight);
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      it.el.style.transform = 'translate3d(' + (y * it.drift).toFixed(1) + 'px,' + (y * it.speed).toFixed(1) + 'px,0)';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 </body>
 </html>

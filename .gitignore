@@ -1,0 +1,17 @@
+# 秘密情報（万一の混入防止）
+.env
+.env.*
+!.env.example
+
+# 画像の作業用原本（公開リポジトリに載せない。配信に使うのは images/*.jpg と images/layers/web/ だけ）
+images/raw/
+images/layers/*.jpg
+images/layers/*.png
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>敬天の宿（仮称） ファーストビュー試作</title>
+<!-- 試作ページ。検索に載せない -->
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f4f0e6;--text:#232a2c;--muted:#5f686a;--earth:#8a5a2b;--line:#d9d0bd}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-height:2;font-size:16px;overflow-x:hidden}
+
+/* ファーストビュー: 画面いっぱいの枠に6層を重ねる */
+.fv{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#cfd3d2}
+.layer{position:absolute;inset:0;will-change:transform}
+/* 全層を同じ枠・同じ切り抜きにして、層どうしの位置がずれないようにする */
+.layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;user-select:none;-webkit-user-drag:none}
+
+/* 見出し: 崖(3)と森(4)の間に挟む。森と枝の後ろに少し隠れる */
+.title{position:absolute;left:1.5vw;right:0;top:15.5%;text-align:center;will-change:transform;pointer-events:none}
+.title .sub{display:block;font-size:clamp(12px,1.25vw,17px);letter-spacing:.5em;padding-left:.5em;color:#3a4447;margin-bottom:.4em}
+.title h1{margin:0;font-size:clamp(56px,16.5vw,34vh);font-weight:600;line-height:1.1;letter-spacing:.24em;padding-left:.24em;color:#232a2c;text-shadow:0 0 28px rgba(244,240,230,.55)}
+
+/* 下端を紙の色へなじませる */
+.fade{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(to bottom,rgba(244,240,230,0),var(--bg));pointer-events:none}
+.hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:12px;letter-spacing:.4em;color:var(--text);opacity:.75;pointer-events:none}
+
+/* スマホ縦: 横長の絵の左寄り（庵と旅人が入る範囲）を見せ、見出しは縦書きで枝の下へ */
+@media (max-aspect-ratio: 4/5){
+  .layer img{object-position:40% 50%}
+  .title{top:9.5%;left:7%;right:auto;text-align:left;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:10px}
+  .title h1{writing-mode:vertical-rl;font-size:clamp(56px,23.5vw,10.5vh);letter-spacing:.1em;padding:0;line-height:1}
+  .title .sub{writing-mode:vertical-rl;font-size:12px;letter-spacing:.4em;padding:0;margin:3.2em 0 0}
+}
+
+/* 下に続く本文（スクロールできるようにするための仮の中身） */
+.lead{max-width:760px;margin:0 auto;padding:56px 16px 120px}
+.lead h2{font-size:clamp(24px,5.4vw,36px);font-weight:600;line-height:1.6;letter-spacing:.04em;margin:0 0 22px}
+.lead p{margin:0 0 14px}
+.lead .note{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.lead a{color:var(--earth)}
+</style>
+</head>
+<body>
+
+<section class="fv" id="fv" aria-label="敬天愛人 沖永良部島 敬天の宿">
+  <!-- 奥から手前へ: 空 → 海 → 崖 → 見出し → 森と庵 → 旅人 → 枝。data-speed が大きいほど奥（ゆっくり動く） -->
+  <div class="layer" data-speed="0.55"><img src="images/layers/web/01-sky-matched.jpg" alt="" width="1920" height="1080"></div>
+  <div class="layer" data-speed="0.45"><img src="images/layers/web/02-sea.webp" alt="" width="1920" height="1080"></div>
+  <div class="layer" data-speed="0.32"><img src="images/layers/web/03-cliff.webp" alt="" width="1920" height="1080"></div>
+  <div class="title" data-speed="0.22">
+    <span class="sub">沖永良部島　敬天の宿</span>
+    <h1>敬天愛人</h1>
+  </div>
+  <div class="layer" data-speed="0.08"><img src="images/layers/web/04-forest.webp" alt="高台の森のなかに建つ小さな庵と、海へ続く小道" width="1920" height="1080"></div>
+  <div class="layer" data-speed="0.05" data-drift="-0.02"><img src="images/layers/web/05-traveler.webp" alt="" width="1920" height="1080"></div>
+  <div class="layer" data-speed="-0.12"><img src="images/layers/web/06-branches.webp" alt="" width="1920" height="1080"></div>
+  <div class="fade"></div>
+  <div class="hint">scroll</div>
+</section>
+
+<main class="lead">
+  <h2>七日間、<br>誰の役にも立たなくていい。</h2>
+  <p>沖永良部島の高台にある、男性の経営者と役員のための宿です。一度に泊まるのは八人まで。携帯電話をお預かりし、一週間かけて「内観」という方法で、ご自分のこれまでを静かにふり返っていただきます。</p>
+  <p>食事は一日三回、部屋までお持ちします。夜は海の見える湯に入って、早めに眠ってください。それ以外に、ここでやることはありません。</p>
+  <p class="note">このページはファーストビューの試作です。本文は <a href="index.html">index.html</a> にあります。</p>
+</main>
+
+<script>
+// パララックス: スクロール量に層ごとの係数を掛けて縦にずらす。
+// 係数が大きい層ほどページの動きについてこない（＝奥にあってゆっくり動いて見える）。
+(function () {
+  var fv = document.getElementById('fv');
+  var items = Array.prototype.map.call(fv.querySelectorAll('[data-speed]'), function (el) {
+    return { el: el, speed: parseFloat(el.dataset.speed), drift: parseFloat(el.dataset.drift || '0') };
+  });
+  // 動きを減らす設定の人には動かさない
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    // ファーストビューが画面から出たあとは計算しない
+    var y = Math.min(Math.max(window.scrollY, 0), fv.offsetHeight);
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      it.el.style.transform = 'translate3d(' + (y * it.drift).toFixed(1) + 'px,' + (y * it.speed).toFixed(1) + 'px,0)';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

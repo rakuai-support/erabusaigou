@@ -115,6 +115,17 @@ h2{font-size:clamp(21px,4.6vw,27px);font-weight:600;line-height:1.6;margin:0 0 2
 .plan .g{fill:var(--soft)}
 .plan .w{fill:var(--sea);opacity:.3}
 
+/* 六 図面から歩く（3Dウォークスルーの埋め込み枠） */
+.walk{position:relative;height:80vh;height:80svh;min-height:420px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:grid;place-items:center;
+  background-image:linear-gradient(#e9e6df 1px,transparent 1px),linear-gradient(90deg,#e9e6df 1px,transparent 1px);background-size:32px 32px}
+.walk iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.walk-open{margin:0;background:#fff;color:#232a2c;border-color:#232a2c;font:inherit;cursor:pointer}
+.walk-open:hover,.walk-open:focus-visible{background:#232a2c;color:#fff}
+.walk [hidden],.walk-bar [hidden]{display:none}
+.walk-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px}
+.walk-bar a{color:var(--sea)}
+.walk-close{font:inherit;color:var(--text);background:none;border:1px solid var(--line);border-radius:2px;padding:2px 14px;cursor:pointer}
+
 /* 七 料金 */
 .price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:8px 0 22px}
 .pc{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:24px}
@@ -315,6 +326,16 @@ h2{font-size:clamp(21px,4.6vw,27px);font-weight:600;line-height:1.6;margin:0 0 2
 </svg>
 <p class="note" style="margin-top:14px">配置は構想段階のものです。設計の進み具合に合わせて更新します。</p>
 </div>
+<div class="wrap wide" style="padding-top:0">
+<h3 class="sub" style="margin-top:0">図面から、中を歩いてみる</h3>
+<p>白い紙の平面図から壁が立ち上がり、玄関、広間、台所、中庭、内観の間へと順に歩けます。最後は夜の湯です。</p>
+<!-- 3Dウォークスルー（walk.html）。約1.7MBあるので、押されるまで読み込まない -->
+<div class="walk" id="walk">
+  <button type="button" class="btn walk-open" id="walkOpen">図面を広げる</button>
+</div>
+<p class="note walk-bar"><span id="walkTip">枠の中でスクロールすると先へ進みます。</span><button type="button" class="walk-close" id="walkClose" hidden>閉じる</button><a href="walk.html" target="_blank" rel="noopener">画面いっぱいで見る</a></p>
+<p class="note">建物の中の様子は構想段階のイメージです。実際の設計とは異なります。</p>
+</div>
 </section>
 
 <section class="band">
@@ -398,6 +419,28 @@ h2{font-size:clamp(21px,4.6vw,27px);font-weight:600;line-height:1.6;margin:0 0 2
   }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+
+// 図面から歩く: ボタンを押したときに初めて walk.html を枠に読み込む。「閉じる」で元に戻す。
+(function () {
+  var box = document.getElementById('walk');
+  var open = document.getElementById('walkOpen');
+  var close = document.getElementById('walkClose');
+  var frame = null;
+  open.addEventListener('click', function () {
+    frame = document.createElement('iframe');
+    frame.src = 'walk.html';
+    frame.title = '敬天の宿 図面から歩く（3Dウォークスルー）';
+    box.appendChild(frame);
+    open.hidden = true;
+    close.hidden = false;
+  });
+  close.addEventListener('click', function () {
+    box.removeChild(frame);
+    frame = null;
+    open.hidden = false;
+    close.hidden = true;
+  });
 })();
 </script>
 </body>
